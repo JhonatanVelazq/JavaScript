@@ -1,12 +1,418 @@
 //eliminar espacios al final, al inicio y en ambas direcciones
-/*
-const producto = '           monitor 20 pulgadas          ';
-console.log(producto.trimStart());  borra el inicio
-console.log(producto.trimEnd());  borra el final
-console.log(producto.trimStart().trimEnd()); borra en ambas direcciones
-console.log(producto.trim()); borra en ambas direcciones
-*/
+// En este video 3 métodos para strings
+const producto01 = '        Monitor 20 Pulgadas      '; 
+console.log(producto01);
+console.log(producto01.length);
+// Eliminar el inicio
+console.log(producto01.trimStart()); // Elimina todos los espacios en blancos del inicio
+console.log(producto01.trimEnd()); // Elimina todos los espacios en blancos del final
+// Los métodos en javaScript se pueden encadenar, es decir, colocarse uno junto al otro
+console.log(producto01.trimStart().trimEnd() ); // Cortar en ambas direcciones
+// Un método (que ya tiene rato ) es trim que hace lo mismo
+console.log(producto01.trim().length + ` aqui termina`);
 
+//---------------------------------------------------------------------------------------
+// En este video estaremos viendo 3 métodos más .replace, .slice y .repeat
+
+// Replace 
+const producto02 = 'Monitor 20 Pulgadas';
+console.log(producto02.replace("20", "24"));
+console.log(producto02.replace('Pulgadas', '"'));
+
+// Slice te va a permitir extraer una parte de una cadena
+console.log( producto02.slice(0, 10)); // Iniciar en 0 y cortar hasta 10
+console.log(producto02.slice(8));// Cortar desde el 8 hasta el fin
+console.log(producto02.slice(2, 10)); // cortar desde 2 hasta el 10
+
+console.log(producto02.slice(2,1)); // Si el primer número es mayor, no va a cortar hacia atras...
+//es decir no hace nada slice si pones el valor mayor de inicio que el siguiente, no mostrara nada
+
+// Existe uno similar a Slice que se llama substring
+console.log( producto02.substring(0, 10) );
+
+console.log( producto02.substring(2, 1) );  // Si el número es mayor al segundo, va a cortar hacia atras (voltear los números)
+//aqui substring lo modifica y trata de hacer algo
+
+// Si has visto algunos sitios web muestran tu primer letra de tu nombre:
+
+const nombre02 = "Juan";
+console.log(nombre02.substring(0,1));
+console.log(nombre02.charAt(0));
+//------------------------------------------------------------------------------------------
+// Repeat Te va a permitir repetir una cadena de texto:
+
+const producto03 = 'Monitor 24 pulgadas ';
+const texto = 'en Promoción '.repeat(3)
+console.log(producto03.repeat(3));
+console.log(producto03.repeat(2.2)); // va a redondear a entero
+console.log(`${producto03} ${texto} !!!`);
+ 
+
+
+// Split
+const actividad03 = 'Estoy aprendiendo Javascript Moderno';
+console.log(actividad03.split(" "));
+
+const hobbies03 = 'Leer, caminar, escuchar musica, escribir, aprender a programar';
+console.log(hobbies03.split(", "));
+//------------------------------------------------------------------------------------------
+
+// .toUpperCase() te va a permitir cambiar un texto a todo mayusculas
+const producto04 = 'Monitor 24 pulgadas ';
+console.log(producto04.toUpperCase() );
+
+// .toLowerCase()
+console.log(producto04.toLowerCase() );
+
+// .toString()
+const cantidad04 = 200;
+console.log(cantidad04);
+console.log(cantidad04.toString());
+
+//-------------------------------------------------------------------------------------------
+
+// Una nota muy importante es que en la consola los números se muestran de diferente color cuando es número que cuando es un string que representa un número
+
+const numero6u = 20;
+const numero7u = "20";
+
+// Crear Números
+
+const numero1u = 30;
+const numero2u = 20;
+const numero3u = 20.20;
+const numero4u = .10213;
+const numero5u = -3;
+
+// Otra forma de crear número 
+
+const numero8u = new Number(20);
+console.log(numero8u);
+//---------------------------------------------------------------------------------------------
+// Veamos un par de funciones para convertir a números
+
+const numero1uu = "20";
+const numero2uu = "20.2";
+const numero3uu = "Uno";
+const numero4uu = 20;
+
+console.log(numero1uu);
+
+// Convertir de Strings a Números flotantes o Enteros
+
+console.log(Number.parseInt(numero1uu)); // Convertir de String a Número
+console.log(Number.parseFloat(numero2uu)); // Convertir a número con decimales 
+console.log(Number.parseInt(numero3uu)); 
+
+// Revisar si un número es entero
+console.log(Number.isInteger(numero4uu) ); // Revisar si un número es entero o no
+console.log(Number.isInteger(numero3uu) ); //
+
+// Convertir String a numero
+console.log(numero4uu.toString());
+//---------------------------------------------------------------------------------------------
+// Veamos un capitulo Sobre operadores, previamente ya vimos que existen operadores de suma, resta, multiplicación, pero existen unos muy útiles de compraración
+
+const numero1uuu = 20;
+const numero2uuu = "20";
+const numero3uuu = 30;
+
+// Operador Mayor a 
+console.log( numero1uuu > numero3uuu );
+console.log( numero3uuu > numero1uuu );
+
+
+// Operador Menor que
+console.log(numero3uuu < numero1uuu);
+
+
+
+//---------------------------------------------------------------------------------------------
+
+const numero1uuuu = 20;
+const numero2uuuu = "20";
+const numero3uuuu = 30;
+
+
+// Revisar si 2 valores son iguales o diferentes
+console.log(numero1uuuu == numero3uuuu);
+console.log(numero1uuuu == numero2uuuu);
+
+
+// Typeof
+console.log( typeof numero1uuuu );
+console.log( typeof numero2uuuu );
+
+// Operador estricto (revisa valor y tipo de dato)
+console.log(numero1uuuu === numero2uuuu );
+
+// Diferente a 
+
+console.log(numero1uuuu != numero3uuuu);
+console.log(numero1uuuu != numero2uuuu);
+console.log(numero1uuuu !== numero2uuuu);
+
+//---------------------------------------------------------------------------------------------
+// Null y Undefined
+
+// En javascript existen diferentes tipos de datos primitivos a los que hemos visto, además de string y number se tienen booleans que son true o false,  y existen un par más llamados undefined y null
+
+
+// veamos un ejemplo de undefined.
+let numerocapi;
+
+console.log(numerocapi); // La variable esta definida pero su valor no, por lo tanto es undefined...
+console.log(typeof numerocapi)
+
+// En el caso de null es más bien asignarlo
+
+let numero2capi = null;
+console.log(numero2capi);
+console.log(typeof numero2capi); // ahora esto nos dirá que es un objeto, la especificación de ecma que es quien define el standard del lenguaje dice que null debe ser un objeto
+
+// Comparando null y undefined - Comparar un valor null y un undefined puede ser de las cosas más complicadas
+console.log (numerocapi == numero2capi);
+
+// Puedes ver que el resultado es true, a pesar de que numero  no tiene un valor, eso usualmente nos lleva a ejecución de código no deseada o con comportamientos extraños ya que comparamos un valor que no existe, y nos retorna true
+
+// para ello llega a ser muy  util el comparador estricto
+console.log(numerocapi === numero2capi);
+
+// De esta forma no comparamos un falso positivo y evitamos errores.
+//----------------------------------------------------------------------------------------------
+// El tipo de dato boolean solo puede tener 2 valores, true o false, veamos como crearlos
+
+const boolean1 = true;
+const boolean2 = false;
+
+
+
+console.log(boolean1);
+console.log(boolean2);
+
+
+console.log(typeof boolean2);
+
+//También un Boolean se puede crear con la palabra new
+
+const boolean3 = new Boolean(true);
+console.log(boolean3);
+console.log(typeof boolean3);
+//--------------------------------------------------------------------------------------------
+// Comparar booleans es exactamente igual que cualquier comparación de números o strings
+
+const boolean11 = true;
+const boolean22 = false;
+
+console.log(boolean11 === boolean22); // comparar 2 variables
+
+console.log(boolean11 === true); // comparar si un boolean es verdadero
+console.log(boolean22 === true);// comparar si un boolean es verdadero
+
+// Aún no hemos llegado a ello, pero muchas personas cometen el siguiente error cuando escriben código javascript en un if
+
+if(boolean11 === true) {
+    console.log('si es true')
+} else {
+    console.log('no, no es true')
+}
+
+// Pero este código se puede simplificar quitando el === true porque ya sabemos que la variable es true
+
+// Este mismo ejemplo aplica si un usuario esta autenticado puede darle me gusta a una foto o ver una página, así como si ya tienes una cuenta en netflix y has pagado 
+
+//---------------------------------------------------------------------------------------------
+// Existe otra forma de comparar si un valor es verdadero y es por medio de algo llamado un operador ternario
+
+const boolean13 = true;
+const boolean23 = false;
+
+
+if(boolean11) {
+    console.log('si es true')
+} else {
+    console.log('no, no es true')
+}
+
+//El código anterior es fácil de leer no?, pero se puede simplificar un poco más
+console.log( boolean11  ? 'Si es true' : 'No no es true' )
+//---------------------------------------------------------------------------------------------
+//OBJETOS ANIDADOS
+// Un objeto puede contener cualquier tipo de dato dentro de el, incluso puede tener otros objetos:, esto se le conoce como Objetos anidados.
+
+
+const producto1234 = {
+    nombre1234: "Monitor 20 pulgadas",
+    precio1234: 30,
+    disponible1234: true,
+    informacion1234 : {
+        peso1234: '1kg',
+        medida1234: '1m'
+    }
+}
+
+
+
+console.log(producto1234); // Puedes ver que tenemos un objeto dentro de un objeto.
+
+// De nueva cuenta para acceder a un objeto, se utiliza la sintaxis de punto
+
+console.log(producto1234.informacion1234);
+console.log(producto1234.informacion1234.peso1234);
+console.log(producto1234.informacion1234.medida1234);
+//--------------------------------------------------------------------------------------------
+// Veamos como hacer destructuring de un objeto que esta dentro de otro objeto..
+
+const productoca = {
+    nombre: "Monitor 20 pulgadas",
+    precio: 30,
+    disponible: true,
+    informacion : {
+        peso: '1kg',
+        medida: '1m'
+    }
+}
+
+
+const { nombre, informacion, informacion: { peso, medida } } = productoca;
+
+
+console.log(nombre)
+console.log(informacion)
+console.log(peso)
+console.log(medida)
+
+//--------------------------------------------------------------------------------------------
+// En este video estaremos viendo la palabra this...
+// This se refiere al valor sobre el objeto o context que se esta ejecutando en ese momento
+
+
+// Aún no hemos visto las funciones, pero lo haremos en los próximos capitulos...
+
+const producto123456 = {
+    nombre: "Monitor 20 pulgadas",
+    precio: 30,
+    disponible: true,
+    mostrarInfo: function() {
+        return `El Producto: ${this.nombre}  tiene un precio de ${this.precio}`;
+    }
+}
+
+console.log(producto123456.mostrarInfo() );
+
+//--------------------------------------------------------------------------------------------
+// Object Literal
+const producto234 = {
+    nombre: "Monitor 20 Pulgadas",
+    precio: 300,
+    disponible: true
+}
+
+// Object Constructor
+function Producto234(nombre, precio) {
+    this.nombre = nombre;
+    this.precio = precio;
+    this.disponible = true;
+}
+
+const producto2 = new Producto234('Monitor 24 Pulgadas', 500);
+console.log(producto2);
+
+const producto3 = new Producto234('Television', 100);
+console.log(producto3);
+//--------------------------------------------------------------------------------------------
+// En este video estaremos viendo Object.keys y object.values y entries, estos son más conocidos como iteradores de objetos, 
+
+const producto2222 = {
+    nombre: "Monitor 20 pulgadas",
+    precio: 30,
+    disponible: true
+}
+
+
+console.log(Object.keys(producto2222));// nos devolverá un arreglo con los keys del objeto
+console.log(Object.values(producto2222)); // nos devolverá un arreglo con los valores del objeto
+console.log(Object.entries(producto2222)); // Entries nos va a retornar una matriz de llaves y valores
+
+
+// Y con eso tenemos un buen conocimiento de Objectos en JavaScript, los estaremos retomando más adelante pero primero hay que conocer otros conceptos como Arreglos y Funciones para poderle sacar más provecho.
+
+//---------------------------------------------------------------------------------------------
+// Veamos algunas operaciones útiles en los arreglos,
+
+
+// const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'];
+
+// // Si quieres saber cuantos elementos hay un arreglo puedes utilizar la propiedad
+// console.log(meses.length);
+
+// // ahora, si recuerdas en videos anteriores vimos como acceder a un arreglo, pero si este arreglo tuviera 40 elementos sería muy complicado ir 1 por 1, si tienes un carrito de compras y agregas o quitas elementos del carrito, ese arreglo crece de forma dinamica, entonces, como acceder a todos los elementos? con algo llamado un iterador, y en javascript hay varios, veamos el for que existe en diferentes lenguajes...
+
+// for (let i = 0; i < meses.length; i++) {
+//     console.log(meses[i]);
+// }
+
+//--------------------------------------------------------------------------------------------
+// Al Igual que los objetos un arreglo se puede modificar a pesar ade utilizar la palabra const
+
+// const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'];
+
+// meses[0] = 'Nuevo Mes'
+
+
+// // También se puede añadir al final
+// meses[6] = 'Ultimo Mes'
+
+// // Al igual que los objetos en los arrays existen métodos que son bastante útiles, así que veamos algunos ejemplos en los siguientes videos.
+
+// console.log(meses);
+
+//---------------------------------------------------------------------------------------------
+// Array Destructuring - Al igual que los objetos algunas veces quieres crear la variable y el valor del arreglo, veamos algunos ejemplos:
+
+
+// const numeros = [10,20,30,40,50];
+
+// const [primero, , segundo, tercero ] = numeros;
+
+
+// console.log(numeros);
+// console.log(primero);
+// console.log(segundo);
+// console.log(tercero);
+
+// Si quieres saltarte un valor, pon una coma....
+
+// ahora, como extraes todos los otros valores, digamos que solo quieres crear la primer variable, mantener el arreglo original..
+
+// const [primero, , segundo, ...tercero ] = numeros;
+
+//--------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000*/
+
+//--------------------------------------------------------------------------------------------
 // 1. Variables con distintos tipos de datos
 let valorEjemplo1 = 'hola como estas';
 valorEjemplo1 = true;
@@ -487,8 +893,8 @@ const carrito24 = [
 {nombre: 'Sonic 2015 LT', precio: 6000},
 ];
 
-for(let l = 0; i < carrito24.length; l++ ) {
-    console.log(carrito24[l].nombre,'Su Precio es:', carrito24[l].precio)
+for (let i = 0; i < carrito24.length; i++) {
+    console.log(carrito24[i].nombre, 'Su Precio es:', carrito24[i].precio);
 }
 //i=0 indica desde que posicion va a comenzar a leer los objetos dentro del arreglo
 //se ocupa el carrito24.length por que asi tienes el total de objetos del arreglo
@@ -535,3 +941,26 @@ console.log(producto.nombre);
 carrito25.map(function(producto){
 console.log(producto.nombre);
 });
+
+// const carrito = [
+//     { nombre: 'Monitor 20 Pulgadas', precio: 500},
+//     { nombre: 'Televisión 50 Pulgadas', precio: 700},
+//     { nombre: 'Tablet ', precio: 300},
+//     { nombre: 'Audifonos', precio: 200},
+//     { nombre: 'Teclado', precio: 50},
+//     { nombre: 'Celular', precio: 500},
+// ]
+
+// // Muy similar al forEach existe un array metod llamado map, la diferencia es que map te crea un array nuevo...
+
+
+// const nuevoArray = carrito.map( function(producto) {
+//    return  `Articulo: ${ producto.nombre } Precio: $ producto.precio} `;
+// })
+
+// const nuevoArray2 = carrito.forEach( function(producto) {
+//     return  `Articulo: ${ producto.nombre } Precio: $ producto.precio} `;
+//  })
+
+// console.log(nuevoArray);
+// console.log(nuevoArray2);
