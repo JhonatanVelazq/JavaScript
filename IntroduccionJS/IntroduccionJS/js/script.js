@@ -412,24 +412,34 @@ console.log(Object.entries(producto2222)); // Entries nos va a retornar una matr
 
 /*0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000*/
 
-//--------------------------------------------------------------------------------------------
-// 1. Variables con distintos tipos de datos
+
+                                                            // ========================================
+                                                            // 1. variables con distintos tipos de datos
+                                                            // ========================================
+
 let valorEjemplo1 = 'hola como estas';
 valorEjemplo1 = true;
 console.log(valorEjemplo1);
 // Una variable let puede cambiar su valor y su tipo de dato.
 
-// 2. Longitud de un texto
+                                                            // ========================================
+                                                            // 2. longitud de un texto
+                                                            // ========================================
+
 const productoEjemplo2 = 'hola';
 console.log(productoEjemplo2.length);
 // length permite contar cuántos caracteres tiene un string.
 
-// 3. Números
+                                                            // ========================================
+                                                            // 3. numeros
+                                                            // ========================================
 const valorEjemplo3 = 33;
 console.log(valorEjemplo3);
 // Los números no necesitan comillas para ser declarados.
 
-// 4. Operaciones matemáticas
+                                                            // ========================================
+                                                            // 4. operaciones matematicas
+                                                            // ========================================
 const valor2Ejemplo4 = 7;
 const valor3Ejemplo4 = 3;
 console.log(valor2Ejemplo4 + valor3Ejemplo4); // suma
@@ -439,14 +449,18 @@ console.log(valor2Ejemplo4 * valor3Ejemplo4); // multiplicación
 console.log(valor2Ejemplo4 % valor3Ejemplo4); // módulo: devuelve el residuo de la división. Pregunta de Trabajo
 // Módulo: devuelve el residuo de la división.
 
-// 5. Buscar texto dentro de una cadena
+                                                            // ========================================
+                                                            // 5. buscar texto dentro de una cadena
+                                                            // ========================================
 const tweetEjemplo5 = 'aprendiendo cosas del curso';
 console.log(tweetEjemplo5.indexOf('cosas'));
 // indexOf devuelve la posición donde empieza la palabra buscada.
 console.log(tweetEjemplo5.includes('aprendiendo'));
 // includes devuelve true si la palabra existe dentro del texto.
 
-// 6. Objeto Math: funciones matemáticas
+                                                            // ========================================
+                                                            // 6. objeto math: funciones matematicas
+                                                            // ========================================
 let resEjemplo6;
 resEjemplo6 = Math.PI; // devuelve el valor de pi
 resEjemplo6 = Math.round(2.5); // redondea al entero más cercano
@@ -460,7 +474,9 @@ resEjemplo6 = Math.random(); // genera un número aleatorio entre 0 y 1
 resEjemplo6 = Math.floor(Math.random() * 30); // número aleatorio entero entre 0 y 29
 console.log(resEjemplo6);
 
-// 7. Incremento y decremento
+                                                            // ========================================
+                                                            // 7. incremento y decremento
+                                                            // ========================================
 let puntajeEjemplo7 = 10;
 puntajeEjemplo7++; // primero usa el valor y luego suma 1
 ++puntajeEjemplo7; // primero suma 1 y luego usa el valor
@@ -468,7 +484,9 @@ puntajeEjemplo7--; // primero usa el valor y luego resta 1
 puntajeEjemplo7 += 10; // suma 10 al valor actual
 console.log(puntajeEjemplo7);
 
-// 8. Concatenar textos
+                                                            // ========================================
+                                                            // 8. concatenar textos
+                                                            // ========================================
 const nombreEjemplo8 = 'jhona';
 const emailEjemplo8 = 'leo-jhonatan@gmail.com';
 console.log("Nombre Cliente: " + nombreEjemplo8 + " Email: " + emailEjemplo8); // forma antigua
@@ -477,7 +495,9 @@ console.log("Nombre Cliente: " + nombreEjemplo8 + " Email: " + emailEjemplo8); /
 console.log(`Nombre Cliente: ${nombreEjemplo8} Email: ${emailEjemplo8}`);
 // Permite insertar variables dentro de un texto fácilmente.
 
-// 9. Objeto con propiedades
+                                                            // ========================================
+                                                            // 9. objeto con propiedades
+                                                            // ========================================
 const conjuntoEjemplo9 = {
   precio: 300,
   producto: "tele",
@@ -489,7 +509,10 @@ console.log(conjuntoEjemplo9.disponible);
 // También se puede acceder con corchetes
 console.log(conjuntoEjemplo9["precio"]);
 
-// 10. Agregar y eliminar propiedades
+                                                            // ========================================
+                                                            // 10. agregar y elimar propiedades
+                                                            // ========================================
+
 const conjuntoEjemplo10 = {
   precio: 300,
   producto: "tele",
@@ -499,8 +522,10 @@ conjuntoEjemplo10.imagen = "foto"; // agrega una nueva propiedad
 delete conjuntoEjemplo10.disponible; // elimina la propiedad disponible
 console.log(conjuntoEjemplo10);
 
-// 11. Objetos y destructuring
-// Objetos
+                                                            // ========================================
+                                                            // 11. objetos y destructuring
+                                                            // ========================================
+
 const conjunto11 = {
     nombre11 : "Monitor 20 Pulgadas",
     valor11: 300,
@@ -525,7 +550,9 @@ const { valor11: preciojs, nombre11: nombreProductojs } = conjunto11;
 console.log(preciojs);
 console.log(nombreProductojs);
 
-//12. seal y freeze
+                                                            // ========================================
+                                                            // 12. seal y freeze
+                                                            // ========================================
 // "use strict"; // Correr JS en modo estricto
 // Objetos
 const producto12 = {
@@ -551,7 +578,9 @@ console.log(Object.isSealed(producto122));
 console.log(producto122);
 //este ejemplo resuelve la duda de const el cual no se puede modificar variables con const pero con freeze queda solucinado
 
-//13. unir objetos
+                                                            // ========================================
+                                                            // 13. unir objetos
+                                                            // ========================================
 const producto13 = {
     nombreProducto13 : "Monitor 20 Pulgadas",
     precio13: 300,
@@ -567,9 +596,38 @@ const nuevoProducto13 = { ...producto13, ...medidas13 };
 
 console.log(producto13);
 console.log(nuevoProducto13);
+/*INFORMACION DEL ANTERIOR
+Los tres puntos ... representan el Spread Operator (operador de propagación).
 
-//14. arrays
-// Arreglos o Arrays
+En este caso crean un nuevo objeto combinando las propiedades de producto13 y medidas13:
+
+const nuevoProducto13 = { ...producto13, ...medidas13 };
+const nuevoProducto13 = {
+    nombre: producto13.nombre,
+    precio: producto13.precio,
+    alto: medidas13.alto,
+    ancho: medidas13.ancho
+};
+La versión creada en script.js no modifica los objetos originales.
+
+Si ambos objetos tienen una propiedad con el mismo nombre, gana la última:
+const producto = { nombre: "Tablet", precio: 500 };
+const medidas = { peso: 1, precio: 450 };
+
+const nuevo = { ...producto, ...medidas };
+
+console.log(nuevo.precio); // 450
+Los ... también pueden usarse con arrays:
+const frutas = ["Manzana", "Pera"];
+const masFrutas = [...frutas, "Naranja"];
+// ["Manzana", "Pera", "Naranja"]
+
+*/
+
+
+                                                        // ========================================
+                                                        // 14. Arrays
+                                                        // ========================================
 //se usan corchetes [] para los arrays
 const arreglo14 = [10,20,30,40,50];
 console.log(arreglo14);
@@ -597,7 +655,9 @@ arreglo14.forEach( function(arreglo14) {
 console.log(arreglo14);
 })
 
-//15.pt1 modificar arrays
+                                                    // ========================================
+                                                    // 15. pt1 Array Methods
+                                                    // ========================================
 //array uno
 const arreglo15 = [10,20,30,40,50];
 //array dos
@@ -618,7 +678,11 @@ const nuevoArreglo155 = ['Junio', ...meses15]; //Crea un nuevo arreglo y agrega 
 console.log(nuevoArreglo15);
 console.log(nuevoArreglo155);
 
-//15.pt2 Array Methods
+
+                                                    // ========================================
+                                                    // 15. pt2 Array Methods
+                                                    // ========================================
+//forEach, some y includes
 const meses152 = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo'];
 const carrito152 = [
 {nombre: 'BMW I4 2024', precio: 5000},
@@ -630,26 +694,87 @@ const carrito152 = [
 {nombre: 'Subaru BASE 2023', precio: 4000},
 {nombre: 'Sonic 2015 LT', precio: 6000},
 ];
-//comprueba si existe algo en el arreglo
-//metodo uno
+
+                                                //forEach
 meses152.forEach(function(mes){
     if (mes == 'Marzo') {
         console.log('Marzo si existe')
     }
-}); //solo funciona con arreglos normales como el de meses152
-//metodo dos
+}); 
+/* 
+Recorre todos los elementos y ejecuta una acción. No busca ni devuelve true o false
+Ejecuta una acción durante el recorrido
+
+meses152.forEach(function(mes) {
+    console.log(mes);
+*/
+
+                                                //includes
 let resultado152 = meses152.includes('Marzo');
 console.log(resultado152);
+/*  
+Sirve principalmente para arreglos con valores simples, como strings o números.
+busca directamente un valor
+const resultado = meses152.includes("Marzo");
+*/
 
+                                                //some
  resultado152 = carrito152.some(function(producto){
     return producto.nombre == 'Mazda cx-50 2024'
- }); 
- //este funciona con arreglos con objetos
- //producto se transforma en toda la linea es decir:{nombre: 'Sonic 2015 LT', precio: 6000}
- //por eso producto.nombre, por que accedes a producto a su propiedad nombre que pertenece  a producto, no a carrito152
+ });
+ /*some 
+ este funciona con arreglos con objetos
+ producto se transforma en toda la linea es decir:{nombre: 'Sonic 2015 LT', precio: 6000}
+ por eso producto.nombre, por que accedes a producto a su propiedad nombre que pertenece  a producto, no a carrito152
+ 
+ En cada iteración:
+// Primera vuelta
+producto = { nombre: 'BMW I4 2024', precio: 5000 };
+
+// Segunda vuelta
+producto = { nombre: 'Alfa Romeo Tonale 2026', precio: 7000 };
+
+// ...y así sucesivamente
+Cuando some() encuentra el Mazda, queda algo parecido a:
+
+producto = { nombre: 'Mazda cx-50 2024', precio: 10000 };
+Como producto.nombre coincide con 'Mazda cx-50 2024', la función devuelve true. Por ello, some() termina y almacena true en resultado152.
+
+El nombre producto es una variable que tú defines entre paréntesis:
+function(producto) {
+Podrías llamarla item, auto o coche. No cambia su comportamiento:
+carrito152.some(function(item) {
+    return item.nombre == 'Mazda cx-50 2024';
+});
+
+Por eso usas producto.nombre y producto.precio: producto representa el objeto completo de la iteración actual.
+El nombre producto es una variable que tú defines entre paréntesis.
  //some entrega siempre true o false 
 
- //sumar precios
+La diferencia principal es:
+
+Sirve para arreglos simples y para arreglos de objetos, porque puedes escribir una condición.
+Evalúa una condición
+const resultado = carrito152.some(function(producto) {
+    return producto.nombre === "Mazda cx-50 2024";
+ */
+
+
+//______________________________________________________________________________________________________________________________
+                                                        //sumar precios
+/*
+const meses152 = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo'];
+const carrito152 = [
+{nombre: 'BMW I4 2024', precio: 5000},
+{nombre: 'Alfa Romeo Tonale 2026', precio: 7000},
+{nombre: 'Toyota RAV4 2027', precio: 8000},
+{nombre: 'BMW 4 Series', precio: 9000},
+{nombre: 'Mercedes AMG 2026', precio: 20000},
+{nombre: 'Mazda cx-50 2024', precio: 10000},
+{nombre: 'Subaru BASE 2023', precio: 4000},
+{nombre: 'Sonic 2015 LT', precio: 6000},
+];
+*/
  resultado152 = carrito152.reduce(function(total, producto){
     return total + producto.precio
  }, 0);
